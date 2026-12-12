@@ -54,58 +54,6 @@ The project simulates network failure by stopping and restarting an SNMP agent a
 The system's monitoring capability is demonstrated through an actual SNMP agent stop-and-start test.
 
 
-## Access the Services
-
-| Service | Local URL |
-|---|---|
-| Prometheus | http://localhost:9090 |
-| Prometheus Targets | http://localhost:9090/targets |
-| Prometheus Alerts | http://localhost:9090/alerts |
-| Grafana | http://localhost:3000 |
-| OpenNMS | http://localhost:8980/opennms |
-
-## Running the Project
-
-Clone the repository:
-
-```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd campus-nms-main
-```
-
-Start the services:
-
-```bash
-docker compose up -d
-```
-
-Check running containers:
-
-```bash
-docker ps
-```
-
-Stop the services:
-
-```bash
-docker compose down
-```
-
-> Note: The current setup uses Docker Compose and the project's configured monitoring services. Ensure the required configuration files and environment settings are present before starting.
-
-## Project Demonstration
-
-Video Demonstration:
-
-The demonstration covers:
-- Monitoring during normal operation.
-- Prometheus target status and alert evaluation.
-- Grafana network metrics and dashboards.
-- OpenNMS monitoring and alarms.
-- Device failure simulation and recovery.
-
-
-
 ## Conclusion
 
 Campus NMS demonstrates an integrated approach to network monitoring by combining SNMP-based data collection, Prometheus metrics and alert evaluation, Grafana visualization, and OpenNMS network management.
