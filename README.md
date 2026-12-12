@@ -1,71 +1,118 @@
-Smart Campus Network Monitoring System
+# Campus Network Monitoring System (Campus NMS)
 
-A small open-source Network Management System (NMS) lab built with Docker. It monitors a simulated network device over SNMP, shows live performance graphs in Grafana (via Prometheus), and manages faults and alarms in OpenNMS, including the full alarm lifecycle (New → Acknowledged → Escalated → Cleared).
+A Docker-based network monitoring system designed to monitor device availability, collect network performance metrics, visualize monitoring data, and detect network failures using SNMP, Prometheus, Grafana, and OpenNMS.
+
+## Overview
+
+Campus NMS demonstrates how network administrators can monitor network devices, identify connectivity failures, observe interface-level metrics, and track device recovery through an integrated monitoring environment.
+
+The project simulates network failure by stopping and restarting an SNMP agent and observes the resulting changes across the monitoring tools.
+
+## Technologies Used
+
+- **SNMP:** Network device monitoring and information collection.
+- **SNMP Exporter:** Exposes SNMP data in Prometheus-compatible format.
+- **Prometheus:** Metrics collection, time-series storage, and alert evaluation.
+- **Grafana:** Network metrics visualization and dashboards.
+- **OpenNMS:** Network discovery, availability monitoring, and fault alarms.
+- **Docker & Docker Compose:** Containerization and service orchestration.
+
+## System Architecture
+
+```text
+      SNMP Agent
+           |
+           v
+     SNMP Exporter
+           |
+           v
+      Prometheus
+       /       \
+      v         v
+   Grafana    Alert Rules
+
+      OpenNMS
+           |
+           v
+   Network Monitoring
+   and Fault Alarms
+```
+
+## Key Features
+
+- SNMP-based network device monitoring.
+- Real-time metric collection through Prometheus.
+- Network interface and traffic monitoring.
+- Grafana dashboards for visualizing network performance.
+- Automated device-down alert evaluation.
+- Network failure and recovery simulation.
+- OpenNMS-based device monitoring and fault alarms.
+- Docker-based deployment of monitoring services.
+
+## Failure and Recovery Demonstration
+
+The system's monitoring capability is demonstrated through an actual SNMP agent stop-and-start test.
 
 
+## Access the Services
 
-                 
-Tool                   Role
-snmp-agent	           Simulated network device (net-snmp running in a container)
-snmp_exporter	         Converts SNMP data into a format Prometheus understands
-Prometheus	           Polls the device every 15s and stores metrics
-Grafana	               Live dashboard: traffic, reachability, interface status
-OpenNMS + PostgreSQL	 Node discovery, fault detection, alarm lifecycle
-Docker                 Compose	Runs and networks all of the above
+| Service | Local URL |
+|---|---|
+| Prometheus | http://localhost:9090 |
+| Prometheus Targets | http://localhost:9090/targets |
+| Prometheus Alerts | http://localhost:9090/alerts |
+| Grafana | http://localhost:3000 |
+| OpenNMS | http://localhost:8980/opennms |
 
+## Running the Project
 
+Clone the repository:
 
-Features:
-SNMP polling of interface-level metrics (ifHCInOctets, ifHCOutOctets, ifOperStatus, etc.)
-Live Grafana dashboard with 4 panels: outbound traffic, inbound traffic, device reachability, interface status
-Node auto-discovery and SNMP monitoring in OpenNMS
-Fault simulation: stopping the device triggers real alarms
-Full alarm lifecycle demo: New → Acknowledged → Escalated → Cleared
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd campus-nms-main
+```
 
-<!--
+Start the services:
 
-How to Run It:
-
-1. Start the core monitoring stack
-
-bash
-git clone https://github.com/YOUR-USERNAME/campus-nms.git
-cd campus-nms
+```bash
 docker compose up -d
-Prometheus: http://localhost:9090
-Grafana: http://localhost:3000 (default admin / admin, you'll be asked to set a new password)
+```
 
-2. Start OpenNMS (fault/alarm management)
+Check running containers:
 
-bash
-docker compose -f docker-compose.opennms.yml up -d
-OpenNMS: http://localhost:8980/opennms (default admin / admin)
-First start takes 3–5 minutes to initialize.
+```bash
+docker ps
+```
 
-3. Add the device to OpenNMS
+Stop the services:
 
-Get the agent's IP:
+```bash
+docker compose down
+```
 
-bash
-docker network inspect campus-nms_nms-net -f '{{range .Containers}}{{.Name}} {{.IPv4Address}}{{"\n"}}{{end}}'
+> Note: The current setup uses Docker Compose and the project's configured monitoring services. Ensure the required configuration files and environment settings are present before starting.
 
-In OpenNMS: ⚙ → Quick-Add Node, enter the IP, label campus-switch-01, SNMP community public, then Provision.
+## Project Demonstration
 
-4. Simulate a failure
+Video Demonstration:
 
-bash
-docker stop snmp-agent     # break it
-docker start snmp-agent    # fix it
+The demonstration covers:
+- Monitoring during normal operation.
+- Prometheus target status and alert evaluation.
+- Grafana network metrics and dashboards.
+- OpenNMS monitoring and alarms.
+- Device failure simulation and recovery.
 
-Watch the alarm appear in OpenNMS (Monitoring → Alarms) and the Grafana "Device Reachable" panel drop to 0, then recover.
--->
 
-Tech Stack
 
-Docker · net-snmp · snmp_exporter · Prometheus · Grafana · OpenNMS Horizon · PostgreSQL
+## Conclusion
 
-Author:
-Sagarika D S
+Campus NMS demonstrates an integrated approach to network monitoring by combining SNMP-based data collection, Prometheus metrics and alert evaluation, Grafana visualization, and OpenNMS network management.
 
-📄 License
-Personal project - all rights reserved.
+The project provides a practical demonstration of network availability monitoring, fault detection, and recovery in a containerized environment.
+
+
+Project: Campus Network Monitoring System  
+Domain: Network Management and Monitoring  
+Deployment: Docker-based monitoring environment
