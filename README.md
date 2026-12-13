@@ -8,6 +8,9 @@ Campus NMS demonstrates how network administrators can monitor network devices, 
 
 The project simulates network failure by stopping and restarting an SNMP agent and observes the resulting changes across the monitoring tools.
 
+## Video Demonstration: 
+https://drive.google.com/file/d/1ttWWbXGM9hf-l3z1b4R9EmQjSUaKC4TS/view?usp=sharing
+
 ## Technologies Used
 
 - **SNMP:** Network device monitoring and information collection.
