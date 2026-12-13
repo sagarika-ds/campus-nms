@@ -16,7 +16,15 @@ The project simulates network failure by stopping and restarting an SNMP agent a
 - **Grafana:** Network metrics visualization and dashboards.
 - **OpenNMS:** Network discovery, availability monitoring, and fault alarms.
 - **Docker & Docker Compose:** Containerization and service orchestration.
+  
+## Project Structure
 
+- `snmp-agent/` – Contains the SNMP agent Dockerfile and configuration.
+- `docker-compose.yml` – Defines the main monitoring services.
+- `docker-compose.opennms.yml` – Configures OpenNMS services.
+- `prometheus.yml` – Contains Prometheus scraping and monitoring configuration.
+- `README.md` – Project overview and documentation.
+  
 ## System Architecture
 
 ```text
